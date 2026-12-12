@@ -1,8 +1,8 @@
 # Contest DDL
 
-[![Daily update](https://github.com/Nemoyuzx/contest-ddl/actions/workflows/update-pages.yml/badge.svg)](https://github.com/Nemoyuzx/contest-ddl/actions/workflows/update-pages.yml)
-[![Tests](https://github.com/Nemoyuzx/contest-ddl/actions/workflows/ci.yml/badge.svg)](https://github.com/Nemoyuzx/contest-ddl/actions/workflows/ci.yml)
-[![GitHub Pages](https://img.shields.io/badge/Pages-Live-c9ff5b?logo=github)](https://nemoyuzx.github.io/contest-ddl/)
+[![Daily update](https://github.com/nemoyuzx-byte/contest-ddl/actions/workflows/update-pages.yml/badge.svg)](https://github.com/nemoyuzx-byte/contest-ddl/actions/workflows/update-pages.yml)
+[![Tests](https://github.com/nemoyuzx-byte/contest-ddl/actions/workflows/ci.yml/badge.svg)](https://github.com/nemoyuzx-byte/contest-ddl/actions/workflows/ci.yml)
+[![GitHub Pages](https://img.shields.io/badge/Pages-Live-c9ff5b?logo=github)](https://nemoyuzx-byte.github.io/contest-ddl/)
 
 每天自动聚合大学生工科竞赛、计算机学术会议、黑客松、保研夏令营与预推免截止日期，输出可搜索的静态网站、JSON 和 ICS 日历。重点覆盖电子信息、计算机、通信、网络安全、自动化、机械、人工智能和机器人方向。
 
@@ -10,9 +10,9 @@
 
 推免记录会显示结构化的 `985`、`211`、`双一流` 院校标签；同一学校可同时显示多个标签，名单来源和校区别名规则见[数据源文档](docs/sources.md)。
 
-- 网站：<https://nemoyuzx.github.io/contest-ddl/>
-- JSON：<https://nemoyuzx.github.io/contest-ddl/data/competitions.json>
-- ICS：<https://nemoyuzx.github.io/contest-ddl/data/competitions.ics>
+- 网站：<https://nemoyuzx-byte.github.io/contest-ddl/>
+- JSON：<https://nemoyuzx-byte.github.io/contest-ddl/data/competitions.json>
+- ICS：<https://nemoyuzx-byte.github.io/contest-ddl/data/competitions.ics>
 - 数据质量：[`data/quality-report.json`](data/quality-report.json)
 - 数据源健康：[`data/source-status.json`](data/source-status.json)
 
@@ -102,8 +102,8 @@ python -m contestddl update --source saikr --source mlh
 
 ## 贡献数据
 
-- 新事件：提交 [Add event Issue](https://github.com/Nemoyuzx/contest-ddl/issues/new?template=add-event.yml)
-- 更正日期：提交 [Report wrong DDL Issue](https://github.com/Nemoyuzx/contest-ddl/issues/new?template=correct-deadline.yml)
+- 新事件：提交 [Add event Issue](https://github.com/nemoyuzx-byte/contest-ddl/issues/new?template=add-event.yml)
+- 更正日期：提交 [Report wrong DDL Issue](https://github.com/nemoyuzx-byte/contest-ddl/issues/new?template=correct-deadline.yml)
 - 直接 PR：编辑 `data/manual.yml` 或 `data/overrides.yml`，必须附主办方、会议、期刊/出版社或学校的官方通知 URL
 
 请勿提交“据说”“往年一般是”或仅有搜索摘要支持的日期。完整流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。

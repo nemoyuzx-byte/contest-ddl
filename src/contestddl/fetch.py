@@ -20,7 +20,7 @@ class Fetcher:
         retry = Retry(total=2, backoff_factor=0.6, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET",))
         self.session.mount("https://", HTTPAdapter(max_retries=retry))
         self.session.headers.update({
-            "User-Agent": "contest-ddl/0.1 (+https://github.com/Nemoyuzx/contest-ddl; public-data research)",
+            "User-Agent": "contest-ddl/0.1 (+https://github.com/nemoyuzx-byte/contest-ddl; public-data research)",
             "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.7",
         })
 
