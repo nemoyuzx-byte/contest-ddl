@@ -21,22 +21,22 @@
 ## 当前数据快照
 
 <!-- DATA_SNAPSHOT_START -->
-> 数据生成于 `2026-09-29T13:40:36+08:00`，共 566 条；数据源状态：`healthy`。
+> 数据生成于 `2026-12-12T23:41:36+08:00`，共 682 条；数据源状态：`healthy`。
 
 | 事件 | 类型 | 最近 DDL / 时间 | 状态 | 来源 |
 | --- | --- | --- | --- | --- |
-| [ISPD 2027](https://ispd.cc/ispd2027/) | conference | 2026-09-29T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
-| [AISTATS 2027](https://virtual.aistats.org/Conferences/2027) | conference | 2026-09-30T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
-| [SATML 2027](https://satml.org/) | conference | 2026-09-30T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
-| [2026山东省大学生力学理论与应用大赛](https://new.saikr.com/vse/2026sdlxjs) | competition | 2026-09-30T23:59:55+08:00 | registration_open | 赛氪公开前端 API |
-| [2026年“数据要素×”大赛北京分赛暨北京数智创新大赛](https://new.saikr.com/vse/59501) | competition | 2026-09-30T23:59:59+08:00 | ongoing | 赛氪公开前端 API |
-| [中国移动第十届创客马拉松大赛AI x 无源物联网专题赛](https://new.saikr.com/vse/59869) | competition | 2026-09-30T23:59:59+08:00 | ongoing | 赛氪公开前端 API |
-| [WiCON 2026](https://wicon.eai-conferences.org/2026/) | conference | 2026-10-01T07:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
-| [ISPA 2026](https://ieee-ai-for-science.org/2026/ispa/) | conference | 2026-10-01T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
-| [VMCAI 2027](https://conf.researchr.org/home/VMCAI-2027) | conference | 2026-10-01T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
-| [香港理工大学 · 计算学系（2027年1月入学PhD/MPhil）](https://www.polyu.edu.hk/study/pg/rpg/20262/comp) | summer_camp | 2026-10-01T23:59:59+08:00 | registration_open | CS-BAOYAN BoardCaster |
-| [Eurographics 2027](https://eg2027.isti.cnr.it/) | conference | 2026-10-02T07:59:00+08:00 | submission_open | CCFDDL Open Deadlines |
-| [VLDB 2027](https://www.vldb.org/2027/) | conference | 2026-10-02T08:00:00+08:00 | submission_open | CCFDDL Open Deadlines |
+| [第三届“中西挑战杯”大学生数据分析大赛](https://new.saikr.com/vse/ZXSJFX3nd) | competition | 2026-12-13T09:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [2026“华青杯”大学生人工智能大赛——算法编程赛项](https://new.saikr.com/vse/HQBRGZN2601) | competition | 2026-12-13T13:00:00+08:00 | registration_closed | 赛氪公开前端 API |
+| [【本周开考】2026年第三届大学生高新技术竞赛——无人车域控挑战赛](https://new.saikr.com/vse/2026DCU) | competition | 2026-12-13T18:00:00+08:00 | ongoing | 赛氪公开前端 API |
+| [CPAL 2027](https://cpal.cc/) | conference | 2026-12-13T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [2026“华青杯”大学生人工智能大赛——算法技能竞答赛项](https://new.saikr.com/vse/HQBRGZN2602) | competition | 2026-12-13T20:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [2026“华青杯”大学生人工智能大赛——AI机器人素养赛项](https://new.saikr.com/vse/HQBRGZN2603) | competition | 2026-12-13T21:00:00+08:00 | ongoing | 赛氪公开前端 API |
+| [【初赛本周开考】2026年第四届大学生信息系统创新大赛——Python编程巅峰赛](https://new.saikr.com/vse/Python202601) | competition | 2026-12-13T21:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [2026全国大学生机器人与算法大赛-模拟仿真赛道](https://new.saikr.com/vse/Robot/arborseek/26) | competition | 2026-12-13T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
+| [大连市青少年人工智能科技创新活动](https://new.saikr.com/vse/KJCX/DL) | competition | 2026-12-14T00:00:00+08:00 | registration_closed | 赛氪公开前端 API |
+| [ISCA 2027](https://iscaconf.org/isca2027/) | conference | 2026-12-14T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [SSTD 2027](https://sstdconf27.github.io/) | conference | 2026-12-14T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [GMP 2027](https://gmp-conference-2027.github.io/gmp2027/) | conference | 2026-12-15T07:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 <!-- DATA_SNAPSHOT_END -->
 
 ## 数据源
