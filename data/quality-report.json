@@ -1,45 +1,8 @@
 {
-  "generated_at": "2026-12-12T23:41:36+08:00",
-  "accepted_fresh_records": 449,
+  "generated_at": "2026-12-13T21:19:44+08:00",
+  "accepted_fresh_records": 451,
   "conflicts": [],
-  "validation_errors": [
-    {
-      "event": "第十届全国大学生集成电路创新创业大赛职业技能赛项--综合赛道",
-      "reason": "saikr_noncompetition_start_excluded",
-      "selected": "2026-04-01T00:00:00+08:00",
-      "rejected": "2026-01-15T00:00:00+08:00"
-    },
-    {
-      "event": "2026年“数据要素×”大赛北京分赛暨北京数智创新大赛",
-      "reason": "saikr_noncompetition_start_excluded",
-      "selected": "2026-08-01T00:00:00+08:00",
-      "rejected": "2026-07-01T00:00:00+08:00"
-    },
-    {
-      "event": "2026年“数据要素×”大赛北京分赛暨北京数智创新大赛",
-      "reason": "saikr_post_event_end_excluded",
-      "selected": "2026-09-30T23:59:59+08:00",
-      "rejected": "2029-10-01T23:59:59+08:00"
-    },
-    {
-      "event": "第五届琶洲算法大赛",
-      "reason": "saikr_noncompetition_start_excluded",
-      "selected": "2026-08-01T00:00:00+08:00",
-      "rejected": "2026-05-01T00:00:00+08:00"
-    },
-    {
-      "event": "第五届琶洲算法大赛",
-      "reason": "saikr_post_event_end_excluded",
-      "selected": "2026-09-15T23:59:59+08:00",
-      "rejected": "2026-10-15T23:59:59+08:00"
-    },
-    {
-      "event": "2026年度CCF量子计算编程挑战赛-量旋杯-量子国际象棋赛道",
-      "reason": "saikr_post_event_end_excluded",
-      "selected": "2026-07-31T23:59:59+08:00",
-      "rejected": "2026-08-31T23:59:59+08:00"
-    }
-  ],
+  "validation_errors": [],
   "overrides_applied": [],
   "rules": {
     "stale_after_days": 7,
