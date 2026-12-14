@@ -21,22 +21,22 @@
 ## 当前数据快照
 
 <!-- DATA_SNAPSHOT_START -->
-> 数据生成于 `2026-12-13T21:19:44+08:00`，共 684 条；数据源状态：`healthy`。
+> 数据生成于 `2026-12-14T08:47:12+08:00`，共 684 条；数据源状态：`healthy`。
 
 | 事件 | 类型 | 最近 DDL / 时间 | 状态 | 来源 |
 | --- | --- | --- | --- | --- |
-| [第三届“中西挑战杯”大学生数据分析大赛](https://new.saikr.com/vse/ZXSJFX3nd) | competition | 2026-12-13T22:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [【初赛本周开考】2026年第四届大学生信息系统创新大赛——Python编程巅峰赛](https://new.saikr.com/vse/Python202601) | competition | 2026-12-13T23:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [【周六+周日开放考场】2026“华青杯”大学生人工智能大赛——AI机器人素养赛项](https://new.saikr.com/vse/HQBRGZN2603) | competition | 2026-12-13T23:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [2026全国大学生机器人与算法大赛-模拟仿真赛道](https://new.saikr.com/vse/Robot/arborseek/26) | competition | 2026-12-13T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
-| [大连市青少年人工智能科技创新活动](https://new.saikr.com/vse/KJCX/DL) | competition | 2026-12-14T00:00:00+08:00 | registration_closed | 赛氪公开前端 API |
 | [ISCA 2027](https://iscaconf.org/isca2027/) | conference | 2026-12-14T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [SSTD 2027](https://sstdconf27.github.io/) | conference | 2026-12-14T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [【周六+周日开放考场】2026“华青杯”大学生人工智能大赛——AI机器人素养赛项](https://new.saikr.com/vse/HQBRGZN2603) | competition | 2026-12-14T23:00:00+08:00 | ended | 赛氪公开前端 API |
 | [GMP 2027](https://gmp-conference-2027.github.io/gmp2027/) | conference | 2026-12-15T07:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [ICAPS 2027](https://icaps27.icaps-conference.org/) | conference | 2026-12-15T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [CVC 2027](https://saiconference.com/CVC) | conference | 2026-12-16T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [ETS 2027](https://www.ets2027.co.uk/) | conference | 2026-12-16T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [FTC 2027](https://saiconference.com/FTC) | conference | 2026-12-16T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [ICDF2C 2027](https://icdf2c.eai-conferences.org/2027/) | conference | 2026-12-16T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [IntelliSys 2027](https://saiconference.com/IntelliSys) | conference | 2026-12-16T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [SAI 2027](https://saiconference.com/Computing) | conference | 2026-12-16T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [SEC 2027 · IFIP International Information Security Conference](https://ifipsec.org/) | conference | 2026-12-16T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 <!-- DATA_SNAPSHOT_END -->
 
 ## 数据源
