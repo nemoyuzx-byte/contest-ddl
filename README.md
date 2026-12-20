@@ -21,22 +21,22 @@
 ## 当前数据快照
 
 <!-- DATA_SNAPSHOT_START -->
-> 数据生成于 `2026-12-19T08:32:24+08:00`，共 707 条；数据源状态：`healthy`。
+> 数据生成于 `2026-12-20T08:34:06+08:00`，共 707 条；数据源状态：`healthy`。
 
 | 事件 | 类型 | 最近 DDL / 时间 | 状态 | 来源 |
 | --- | --- | --- | --- | --- |
-| [2026华智·高校大学生数据分析大赛](https://new.saikr.com/vse/HZSJ) | competition | 2026-12-19T09:00:00+08:00 | registration_open | 赛氪公开前端 API |
-| [第三届“中西挑战杯”大学生数学建模大赛](https://new.saikr.com/vse/math3) | competition | 2026-12-19T09:00:00+08:00 | registration_open | 赛氪公开前端 API |
-| [2026年第四届大学生信息系统创新大赛--办公软件知识巅峰赛](https://new.saikr.com/vse/OFFICE202601) | competition | 2026-12-19T10:00:00+08:00 | registration_open | 赛氪公开前端 API |
-| [【周六周日考场开放】第二届工业互联网技术与应用挑战赛——工业互联网专项赛道](https://new.saikr.com/vse/2026Industrial) | competition | 2026-12-19T10:00:00+08:00 | registration_open | 赛氪公开前端 API |
-| [【本周六开考】2026年第二届计算机能力竞赛暨城市联赛（冬季赛）——算法编程赛道](https://new.saikr.com/vse/CLAlgorithmp2026WT) | competition | 2026-12-19T13:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [ISPASS 2027](https://ispass.org/2027/) | conference | 2026-12-19T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
-| [启元人工智能大赛·大连大学校级分赛](https://new.saikr.com/vse/62254) | competition | 2026-12-19T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
-| [启元人工智能大赛·大连大学校级分赛-大模型应用](https://new.saikr.com/vse/62258) | competition | 2026-12-19T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
-| [启元人工智能大赛·大连大学校级分赛-智能计算知识挑战赛](https://new.saikr.com/vse/62259) | competition | 2026-12-19T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
-| [启元人工智能大赛·大连大学校级分赛-算子优化](https://new.saikr.com/vse/62255) | competition | 2026-12-19T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
-| [大连市青少年人工智能科技创新活动](https://new.saikr.com/vse/KJCX/DL) | competition | 2026-12-20T00:00:00+08:00 | ongoing | 赛氪公开前端 API |
 | [2026年高校大学生“工创杯”人工智能知识大赛](https://new.saikr.com/vse/2026RGZN) | competition | 2026-12-20T09:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [SSTD 2027](https://sstdconf27.github.io/) | conference | 2026-12-20T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [2026大学生麟创杯人工智能知识竞赛（秋季赛）](https://new.saikr.com/vse/LCBRGZN02) | competition | 2026-12-20T20:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [高校大学生智能创新与计算机技能应用挑战赛——计算机素养赛道](https://new.saikr.com/vse/PC2026ZNCX) | competition | 2026-12-20T20:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [办公软件知识巅峰赛](https://new.saikr.com/vse/OFFICE202601) | competition | 2026-12-20T21:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [第二届工业互联网技术与应用挑战赛——工业互联网专项赛道](https://new.saikr.com/vse/2026Industrial) | competition | 2026-12-20T21:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [启元人工智能大赛·大连海事大学校级分赛](https://new.saikr.com/vse/62260) | competition | 2026-12-20T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
+| [启元人工智能大赛·大连海事大学校级分赛-大模型应用](https://new.saikr.com/vse/62261) | competition | 2026-12-20T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
+| [茶艺大赛](https://new.saikr.com/vse/Tea666Art) | competition | 2026-12-20T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
+| [GMP 2027](https://gmp-conference-2027.github.io/gmp2027/) | conference | 2026-12-22T07:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [ETS 2027](https://www.ets2027.co.uk/) | conference | 2026-12-23T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [SECON 2027](https://secon2027.ieee-secon.org/) | conference | 2026-12-23T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 <!-- DATA_SNAPSHOT_END -->
 
 ## 数据源
