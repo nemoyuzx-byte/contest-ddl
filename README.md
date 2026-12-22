@@ -21,11 +21,10 @@
 ## 当前数据快照
 
 <!-- DATA_SNAPSHOT_START -->
-> 数据生成于 `2026-12-21T08:40:14+08:00`，共 709 条；数据源状态：`healthy`。
+> 数据生成于 `2026-12-22T08:34:00+08:00`，共 714 条；数据源状态：`healthy`。
 
 | 事件 | 类型 | 最近 DDL / 时间 | 状态 | 来源 |
 | --- | --- | --- | --- | --- |
-| [GMP 2027](https://gmp-conference-2027.github.io/gmp2027/) | conference | 2026-12-22T07:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [ETS 2027](https://www.ets2027.co.uk/) | conference | 2026-12-23T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [SECON 2027](https://secon2027.ieee-secon.org/) | conference | 2026-12-23T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [2026年第十六届亚太地区大学生数学建模竞赛之五岳杯量子计算数学建模挑战赛](https://new.saikr.com/vse/apmcmlz26) | competition | 2026-12-24T18:00:00+08:00 | registration_open | 赛氪公开前端 API |
@@ -35,8 +34,9 @@
 | [2026年全国大学生机器人与算法大赛——个人赛（秋季赛）](https://new.saikr.com/vse/Robot2602) | competition | 2026-12-25T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
 | [2026年第三届大学生高新技术竞赛——无人机应用能力大赛](https://new.saikr.com/vse/2026UAV) | competition | 2026-12-25T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
 | [2026秋季启元人工智能大赛](https://new.saikr.com/vse/autumn2026) | competition | 2026-12-25T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
-| [【收官场】2026年第二届计算机能力竞赛暨城市联赛（冬季赛）——计算机素养赛道](https://new.saikr.com/vse/CLComputer2026WT) | competition | 2026-12-25T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
+| [【收官场本周开考】第二届计算机能力竞赛暨城市联赛（冬季赛）——计算机素养赛道](https://new.saikr.com/vse/CLComputer2026WT) | competition | 2026-12-25T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
 | [关于启元人工智能大赛校赛评审安排暨结果公布时间的公告](https://new.saikr.com/vse/63935) | competition | 2026-12-25T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
+| [2026年第三届大学生高新技术竞赛——EDA设计与开发竞答大赛](https://new.saikr.com/vse/EDA2026) | competition | 2026-12-26T00:00:00+08:00 | registration_open | 赛氪公开前端 API |
 <!-- DATA_SNAPSHOT_END -->
 
 ## 数据源
