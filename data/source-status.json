@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T08:34:50+08:00",
+  "generated_at": "2026-12-24T08:34:27+08:00",
   "sources": [
     {
       "name": "manual",
@@ -7,7 +7,7 @@
       "records": 0,
       "url": "data/manual.yml",
       "error": "",
-      "fetched_at": "2026-12-23T08:34:50+08:00",
+      "fetched_at": "2026-12-24T08:34:27+08:00",
       "duration_ms": 0,
       "details": {}
     },
@@ -17,8 +17,8 @@
       "records": 72,
       "url": "https://where-to-study.cn/data/saikr-snapshot.json",
       "error": "",
-      "fetched_at": "2026-12-23T07:41:03+08:00",
-      "duration_ms": 1823,
+      "fetched_at": "2026-12-24T07:41:06+08:00",
+      "duration_ms": 1896,
       "details": {
         "api": {
           "lists": "https://apiv4buffer.saikr.com/api/pc/contest/lists",
@@ -36,7 +36,7 @@
         },
         "unique_list_records": 429,
         "engineering_current_selected": 72,
-        "detail_success": 68,
+        "detail_success": 67,
         "detail_failures": [
           {
             "contest": "2026年第五届“华秦杯”网络安全创新大赛",
@@ -53,15 +53,19 @@
           {
             "contest": "2026年大学生统计科学与算法编程挑战赛——数据统计赛项",
             "error": "ValueError: unexpected Saikr API response (code=4110, message='竞赛不存在')"
+          },
+          {
+            "contest": "第十一届全国大学生集成电路创新创业大赛（集创赛）",
+            "error": "ValueError: unexpected Saikr API response (code=4111, message='竞赛审核中')"
           }
         ],
         "list_failures": [],
         "transport": {
           "method": "ubuntu_snapshot",
           "url": "https://where-to-study.cn/data/saikr-snapshot.json",
-          "fetched_at": "2026-12-23T07:41:03+08:00",
-          "last_success_at": "2026-12-23T07:41:03+08:00",
-          "sha256": "20d00fb8a47973a2a69191be72911306d4be0d7d53e7da8c5ee597cc3536531a",
+          "fetched_at": "2026-12-24T07:41:06+08:00",
+          "last_success_at": "2026-12-24T07:41:06+08:00",
+          "sha256": "531966f9f3dc6e14bd225932aaf26c42e5aed2be8f3514acb2cc725249fd8532",
           "max_age_hours": 36
         }
       }
@@ -72,16 +76,16 @@
       "records": 1,
       "url": "https://raw.githubusercontent.com/xcg1125/college-competition-ddl/main/competitions.json",
       "error": "",
-      "fetched_at": "2026-12-23T08:36:50+08:00",
-      "duration_ms": 117980,
+      "fetched_at": "2026-12-24T08:35:28+08:00",
+      "duration_ms": 58879,
       "details": {
         "catalog_records": 84,
         "engineering_sites_selected": 33,
         "accepted": 1,
         "outcomes": {
           "accepted": 1,
-          "fetch_failed": 7,
-          "no_labeled_current_timeline": 25
+          "fetch_failed": 8,
+          "no_labeled_current_timeline": 24
         },
         "accepted_sites": [
           {
@@ -172,8 +176,8 @@
       "records": 24,
       "url": "https://mlh.io/seasons/2026/events",
       "error": "",
-      "fetched_at": "2026-12-23T08:36:51+08:00",
-      "duration_ms": 385,
+      "fetched_at": "2026-12-24T08:35:28+08:00",
+      "duration_ms": 321,
       "details": {}
     },
     {
@@ -182,23 +186,23 @@
       "records": 240,
       "url": "https://raw.githubusercontent.com/CS-BAOYAN/BoardCaster/main/data.json",
       "error": "",
-      "fetched_at": "2026-12-23T08:36:51+08:00",
-      "duration_ms": 158,
+      "fetched_at": "2026-12-24T08:35:28+08:00",
+      "duration_ms": 387,
       "details": {}
     },
     {
       "name": "ccfddl",
       "ok": true,
-      "records": 114,
+      "records": 113,
       "url": "https://ccfddl.com/conference/allconf.yml",
       "error": "",
-      "fetched_at": "2026-12-23T08:36:52+08:00",
-      "duration_ms": 1499,
+      "fetched_at": "2026-12-24T08:35:30+08:00",
+      "duration_ms": 1446,
       "details": {
         "project": "https://github.com/ccfddl/ccf-deadlines",
         "dataset_series": 391,
         "dataset_editions": 2402,
-        "recent_or_upcoming_editions": 114,
+        "recent_or_upcoming_editions": 113,
         "invalid_entries": 0,
         "window": {
           "recent_grace_days": 7,
