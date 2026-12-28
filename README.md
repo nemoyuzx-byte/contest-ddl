@@ -21,22 +21,22 @@
 ## 当前数据快照
 
 <!-- DATA_SNAPSHOT_START -->
-> 数据生成于 `2026-12-28T08:37:38+08:00`，共 725 条；数据源状态：`healthy`。
+> 数据生成于 `2026-12-28T11:59:13+08:00`，共 716 条；数据源状态：`healthy`。
 
 | 事件 | 类型 | 最近 DDL / 时间 | 状态 | 来源 |
 | --- | --- | --- | --- | --- |
 | [高校大学生智能创新与计算机技能应用挑战赛——新媒体技能赛道](https://new.saikr.com/vse/NOM2026ZNCX) | competition | 2026-12-29T00:00:00+08:00 | registration_open | 赛氪公开前端 API |
 | [2026年第十六届亚太地区大学生数学建模竞赛之五岳杯量子计算数学建模挑战赛](https://new.saikr.com/vse/apmcmlz26) | competition | 2026-12-31T17:00:00+08:00 | registration_open | 赛氪公开前端 API |
 | [2027年美国大学生数学建模竞赛福州大学考点预报名（校内登记）](https://new.saikr.com/vse/2027MCM) | competition | 2026-12-31T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
-| [茶艺大赛](https://new.saikr.com/vse/Tea666Art) | competition | 2027-01-01T00:00:00+08:00 | registration_open | 赛氪公开前端 API |
 | [2027年中国矿业大学“元旦杯”数学建模竞赛](https://new.saikr.com/vse/63938) | competition | 2027-01-01T09:00:00+08:00 | registration_open | 赛氪公开前端 API |
 | [VLDB 2027](https://www.vldb.org/2027/) | conference | 2027-01-02T09:00:00+08:00 | submission_open | CCFDDL Open Deadlines |
-| [【赛氪×千问】赛氪请客！去千问薅免费资料包](https://new.saikr.com/vse/qianwen26) | competition | 2027-01-02T16:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [【AI赋新·跨年特辑】2026年第五届高校营销策划创意挑战赛](https://new.saikr.com/vse/2026yxchTJ) | competition | 2027-01-04T00:00:00+08:00 | registration_open | 赛氪公开前端 API |
 | [ACL 2027](https://2027.aclweb.org/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [IJCAI 2027](https://2027.ijcai.org/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [SIGMETRICS 2027](https://www.sigmetrics.org/sigmetrics2027/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [ICDCS 2027](https://icdcs2027.icdcs.org/) | conference | 2027-01-07T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [2026年大学生统计科学与算法编程挑战赛——数据统计赛项](https://new.saikr.com/vse/tjkx/2026) | competition | 2027-01-08T23:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [BrébeufHx 10.0](https://brebeufhackathon.com/) | hackathon | 2027-01-09T05:30:00+08:00 | upcoming | Major League Hacking |
+| [Hack Canada 2027](https://hackcanada.org) | hackathon | 2027-01-09T06:00:00+08:00 | upcoming | Major League Hacking |
 <!-- DATA_SNAPSHOT_END -->
 
 ## 数据源

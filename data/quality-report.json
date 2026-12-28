@@ -1,9 +1,56 @@
 {
-  "generated_at": "2026-12-28T08:37:38+08:00",
-  "accepted_fresh_records": 452,
+  "generated_at": "2026-12-28T11:59:13+08:00",
+  "accepted_fresh_records": 447,
   "conflicts": [],
   "validation_errors": [],
   "overrides_applied": [],
+  "excluded_saikr": [
+    {
+      "id": "2026-3ab9e5e571",
+      "url": "https://new.saikr.com/vse/60215",
+      "reason": "non_contest"
+    },
+    {
+      "id": "competition-a67e834b2b",
+      "url": "https://new.saikr.com/vse/63935",
+      "reason": "non_contest"
+    },
+    {
+      "id": "competition-a25174c05c",
+      "url": "https://new.saikr.com/vse/qianwen26",
+      "reason": "promotion"
+    },
+    {
+      "id": "competition-81c51791e1",
+      "url": "https://new.saikr.com/vse/Tea666Art",
+      "reason": "off_topic"
+    },
+    {
+      "id": "ai2026-a5d643c3bc",
+      "url": "https://new.saikr.com/vse/2026yxchTJ",
+      "reason": "off_topic"
+    },
+    {
+      "id": "2026-d8210c61a8",
+      "url": "https://new.saikr.com/vse/gxbsm26",
+      "reason": "non_contest"
+    },
+    {
+      "id": "2026crh-6bc8899bb6",
+      "url": "https://new.saikr.com/vse/CRH2026",
+      "reason": "non_contest"
+    },
+    {
+      "id": "competition-1ed73f58e3",
+      "url": "https://new.saikr.com/vse/SXJMZYNL2026",
+      "reason": "non_contest"
+    },
+    {
+      "id": "2024crh-30aac171c4",
+      "url": "https://new.saikr.com/vse/CRH2024",
+      "reason": "non_contest"
+    }
+  ],
   "rules": {
     "stale_after_days": 7,
     "archive_after_days": 30,
