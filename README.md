@@ -21,22 +21,22 @@
 ## 当前数据快照
 
 <!-- DATA_SNAPSHOT_START -->
-> 数据生成于 `2026-12-27T08:36:38+08:00`，共 723 条；数据源状态：`healthy`。
+> 数据生成于 `2026-12-28T08:37:38+08:00`，共 725 条；数据源状态：`healthy`。
 
 | 事件 | 类型 | 最近 DDL / 时间 | 状态 | 来源 |
 | --- | --- | --- | --- | --- |
-| [2026年第三届大学生高新技术竞赛——无人机应用能力大赛](https://new.saikr.com/vse/2026UAV) | competition | 2026-12-27T18:00:00+08:00 | registration_open | 赛氪公开前端 API |
-| [第二届计算机能力竞赛暨城市联赛（冬季赛）——计算机素养赛道](https://new.saikr.com/vse/CLComputer2026WT) | competition | 2026-12-27T18:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [职业技能证书-数学建模考试入口](https://new.saikr.com/vse/SXJMZYNL2026) | competition | 2026-12-27T18:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [2026年第二届计算机能力竞赛暨城市联赛（冬季赛）——AI大模型创新应用挑战赛道](https://new.saikr.com/vse/CLAIBM2026WN) | competition | 2026-12-27T21:00:00+08:00 | registration_open | 赛氪公开前端 API |
-| [【本周末开考！】2026“智联杯”大学生信息通信技术大赛](https://new.saikr.com/vse/ZHGCxy2026ICT) | competition | 2026-12-27T22:00:00+08:00 | registration_open | 赛氪公开前端 API |
-| [2026年全国大学生机器人与算法大赛——个人赛（秋季赛）](https://new.saikr.com/vse/Robot2602) | competition | 2026-12-27T23:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [2026年第三届大学生高新技术竞赛——数据结构竞赛](https://new.saikr.com/vse/sjjg26) | competition | 2026-12-27T23:00:00+08:00 | ongoing | 赛氪公开前端 API |
-| [2026年全国人工智能应用实践大赛（教师组)](https://new.saikr.com/vse/AAPC26T) | competition | 2026-12-27T23:59:59+08:00 | ongoing | 赛氪公开前端 API |
-| [2026年全国大学生人工智能应用实践大赛 -- 腾讯WorkBuddy创作挑战赛](https://new.saikr.com/vse/AIPC26) | competition | 2026-12-27T23:59:59+08:00 | ongoing | 赛氪公开前端 API |
-| [2026年全国大学生人工智能应用实践大赛 -- 阿里千问（Qwen）创作挑战赛](https://new.saikr.com/vse/AIGC26Q) | competition | 2026-12-27T23:59:59+08:00 | ongoing | 赛氪公开前端 API |
-| [2026年第三届大学生高新技术竞赛——EDA设计与开发竞答大赛](https://new.saikr.com/vse/EDA2026) | competition | 2026-12-27T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
 | [高校大学生智能创新与计算机技能应用挑战赛——新媒体技能赛道](https://new.saikr.com/vse/NOM2026ZNCX) | competition | 2026-12-29T00:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [2026年第十六届亚太地区大学生数学建模竞赛之五岳杯量子计算数学建模挑战赛](https://new.saikr.com/vse/apmcmlz26) | competition | 2026-12-31T17:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [2027年美国大学生数学建模竞赛福州大学考点预报名（校内登记）](https://new.saikr.com/vse/2027MCM) | competition | 2026-12-31T23:59:59+08:00 | registration_open | 赛氪公开前端 API |
+| [茶艺大赛](https://new.saikr.com/vse/Tea666Art) | competition | 2027-01-01T00:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [2027年中国矿业大学“元旦杯”数学建模竞赛](https://new.saikr.com/vse/63938) | competition | 2027-01-01T09:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [VLDB 2027](https://www.vldb.org/2027/) | conference | 2027-01-02T09:00:00+08:00 | submission_open | CCFDDL Open Deadlines |
+| [【赛氪×千问】赛氪请客！去千问薅免费资料包](https://new.saikr.com/vse/qianwen26) | competition | 2027-01-02T16:00:00+08:00 | ongoing | 赛氪公开前端 API |
+| [【AI赋新·跨年特辑】2026年第五届高校营销策划创意挑战赛](https://new.saikr.com/vse/2026yxchTJ) | competition | 2027-01-04T00:00:00+08:00 | registration_open | 赛氪公开前端 API |
+| [ACL 2027](https://2027.aclweb.org/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [IJCAI 2027](https://2027.ijcai.org/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [SIGMETRICS 2027](https://www.sigmetrics.org/sigmetrics2027/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
+| [ICDCS 2027](https://icdcs2027.icdcs.org/) | conference | 2027-01-07T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 <!-- DATA_SNAPSHOT_END -->
 
 ## 数据源
