@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterable
 from dataclasses import fields
 from datetime import timedelta
 from pathlib import Path
@@ -15,6 +16,7 @@ from contestddl.sources import ccfddl, manual, mlh, official_sites, saikr, summe
 from contestddl.utils import (
     canonical_url,
     choose_primary_deadline,
+    clean_event_title,
     compute_status,
     iso,
     normalize_title,
@@ -112,6 +114,28 @@ def _is_removed_event(event: Event) -> bool:
     )
 
 
+def _screen_events(events: Iterable[Event], excluded: dict[str, dict]) -> list[Event]:
+    """Apply the same publication rules to incoming records and cached history."""
+    # A rejected listing may have had a different title (and ID) yesterday.
+    blocked_urls = {canonical_url(row["url"]) for row in excluded.values() if row["url"]}
+    accepted = []
+    for event in events:
+        if _is_removed_event(event):
+            continue
+        if event.name.lstrip().startswith(("【", "[")):
+            event.name = clean_event_title(event.name)
+        if event.source.name == "赛氪公开前端 API":
+            if event.id in excluded or canonical_url(event.official_url) in blocked_urls:
+                continue
+            reason = saikr.exclusion_reason(event.name, event.description)
+            if reason:
+                excluded[event.id] = {"id": event.id, "url": event.official_url, "reason": reason}
+                continue
+        if event.name:
+            accepted.append(event)
+    return accepted
+
+
 def _event_type_counts(events: list[Event]) -> dict[str, int]:
     return {kind: sum(event.event_type == kind for event in events) for kind in EVENT_TYPES}
 
@@ -198,7 +222,7 @@ def _apply_overrides(events: list[Event], path: Path, now) -> list[dict]:
         changed = []
         for key, value in patch.items():
             if key in allowed and key != "checked_at":
-                setattr(event, key, value)
+                setattr(event, key, clean_event_title(value) if key == "name" else value)
                 changed.append(key)
         if changed:
             evidence = SourceEvidence("Maintainer override", patch.get("source_url") or event.official_url, "manual_review", 5, patch.get("checked_at") or iso(now), changed)
@@ -210,15 +234,15 @@ def _apply_overrides(events: list[Event], path: Path, now) -> list[dict]:
     return applied
 
 
-def _load_previous(path: Path) -> dict[str, Event]:
+def _load_previous(path: Path, excluded: dict[str, dict]) -> dict[str, Event]:
     if not path.exists():
         return {}
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
         events = [Event.from_dict(row) for row in payload.get("items", [])]
-        return {event.id: event for event in events if not _is_removed_event(event)}
     except (OSError, ValueError, TypeError, KeyError):
         return {}
+    return {event.id: event for event in _screen_events(events, excluded)}
 
 
 def _lifecycle(current: list[Event], previous: dict[str, Event], now, errors: list[dict] | None = None) -> list[Event]:
@@ -283,7 +307,8 @@ def run_pipeline(root: str | Path = ".", selected_sources: list[str] | None = No
     catalog_entries = []
     for result in results:
         catalog_entries.extend(result.details.pop("_catalog_entries", []))
-    fresh_events = [event for result in results for event in result.events if not _is_removed_event(event)]
+    excluded: dict[str, dict] = {}
+    fresh_events = _screen_events((event for result in results for event in result.events), excluded)
     _mark_catalog_matches(fresh_events, catalog_entries)
 
     conflicts: list[dict] = []
@@ -294,8 +319,13 @@ def run_pipeline(root: str | Path = ".", selected_sources: list[str] | None = No
     )
     override_log = _apply_overrides(fresh, root / "data/overrides.yml", now)
     fresh = [event for event in fresh if _validate(event, validation_errors, now)]
-    previous = _load_previous(root / "data/competitions.json")
+    previous = _load_previous(root / "data/competitions.json", excluded)
     events = _lifecycle(fresh, previous, now, validation_errors)
+    for event in events:
+        if event.source.name == "赛氪公开前端 API":
+            event.tags = [tag for tag in event.tags if tag != saikr.PAID_QUIZ_TAG]
+            if saikr.is_paid_quiz(event.description):
+                event.tags.append(saikr.PAID_QUIZ_TAG)
     events.sort(key=lambda item: (item.archived, parse_datetime(item.primary_deadline) or now.replace(year=now.year + 10), item.name.lower()))
 
     ok_sources = sum(1 for result in results if result.ok)
@@ -328,6 +358,7 @@ def run_pipeline(root: str | Path = ".", selected_sources: list[str] | None = No
         "generated_at": iso(now), "accepted_fresh_records": len(fresh),
         "conflicts": conflicts, "validation_errors": validation_errors,
         "overrides_applied": override_log,
+        "excluded_saikr": list(excluded.values()),
         "rules": {
             "stale_after_days": 7,
             "archive_after_days": 30,

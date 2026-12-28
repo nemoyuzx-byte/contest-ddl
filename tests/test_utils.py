@@ -19,9 +19,14 @@ def test_normalize_title_drops_punctuation_and_saikr_suffix():
     assert normalize_title("2026 AI 大赛-大学生竞赛-赛氪竞赛网") == "2026ai大赛"
 
 
-def test_clean_event_title_removes_marketing_badge_only():
+def test_clean_event_title_drops_marketing_and_unwraps_official_names():
     assert clean_event_title("【今日考试+开学领取证书】2026大学生创新数学竞赛") == "2026大学生创新数学竞赛"
-    assert clean_event_title("【MathorCup】高校数学建模挑战赛") == "【MathorCup】高校数学建模挑战赛"
+    assert clean_event_title("【MathorCup】高校数学建模挑战赛") == "MathorCup 高校数学建模挑战赛"
+    assert clean_event_title(" 【本周末开考！】【2026-2027跨年专题赛】｜网络安全巅峰赛") == "网络安全巅峰赛"
+    assert clean_event_title("【赛道 A】[报名截止] 算法大赛【本科组】") == "赛道 A 算法大赛【本科组】"
+    assert clean_event_title("【全国大学生电子设计竞赛】") == "全国大学生电子设计竞赛"
+    assert clean_event_title("【】 【福利】") == ""
+    assert clean_event_title("【未完的标题") == "【未完的标题"
 
 
 def test_stable_id_is_deterministic():

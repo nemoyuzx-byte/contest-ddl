@@ -27,6 +27,36 @@ def test_saikr_promotion_filter():
     assert not saikr._is_promotion("全国大学生智能车竞赛")
 
 
+def test_saikr_rejects_giveaways_even_with_engineering_metadata():
+    row = {
+        "contest_name": "【赛氪×千问】赛氪请客！去千问薅免费 资料包",
+        "contest_class_second": "人工智能", "regist_end_time": 1789912800,
+    }
+    assert not saikr._selected(row, NOW)
+    assert saikr.exclusion_reason("AI 新学期活动", "发送口令，解锁 AI 资料大礼包") == "promotion"
+    assert saikr.exclusion_reason("【AI赋新·跨年特辑】高校营销策划创意挑战赛") == "off_topic"
+    assert saikr.exclusion_reason("茶艺大赛") == "off_topic"
+    assert saikr.exclusion_reason("职业技能证书-数学建模考试入口") == "non_contest"
+    assert saikr.exclusion_reason("关于启元人工智能大赛校赛评审安排暨结果公布时间的公告") == "non_contest"
+
+
+def test_saikr_preserves_actual_competitions_and_entry_notices():
+    assert saikr.exclusion_reason("2027年美国大学生数学建模竞赛考点预报名（校内登记）") is None
+    assert saikr.exclusion_reason("无人集群协同挑战赛赛事公告") is None
+    assert saikr.exclusion_reason("人工智能广告设计大赛", "提交作品后，扫码领取备赛资料包") is None
+    assert saikr.exclusion_reason("数学建模竞赛", "报名费200元，免费课程，所有奖项颁发证书") is None
+
+
+def test_paid_quiz_needs_multiple_signals_and_respects_practical_rounds():
+    text = "在线答题，收取服务费 49 元/人。一等奖 90—100 分，颁发纸质证书。"
+    assert saikr.is_paid_quiz(text)
+    for signal in ("49 元", "证书", "答题", "90—100 分"):
+        assert not saikr.is_paid_quiz(text.replace(signal, ""))
+    for task in ("决赛提交作品", "ACM赛制", "实操题", "按成绩排名评奖"):
+        assert not saikr.is_paid_quiz(text + task)
+    assert not saikr.is_paid_quiz(text.replace("收取服务费 49 元/人", "免费参赛，奖金500元"))
+
+
 def test_saikr_preserves_category_errors_and_api_messages():
     result = saikr.collect(FakeFetcher({"code": 503, "msg": "service unavailable", "data": None}), NOW)
     assert not result.ok

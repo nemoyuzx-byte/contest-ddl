@@ -1,7 +1,9 @@
+import json
 from datetime import datetime, timedelta
 
-from contestddl.models import Event, SourceEvidence
-from contestddl.output import build_ics
+from contestddl import pipeline
+from contestddl.models import Event, SourceEvidence, SourceResult
+from contestddl.output import build_ics, write_outputs
 from contestddl.pipeline import (
     EVENT_TYPES,
     _event_type_counts,
@@ -166,6 +168,48 @@ def test_lifecycle_does_not_keep_pre_cleanup_title_with_same_url():
     old.id = "marketing-title-id"
     items = _lifecycle([current], {old.id: old}, NOW)
     assert [item.name for item in items] == [current.name]
+
+
+def test_publication_screens_mirrored_and_historical_listings(tmp_path, monkeypatch):
+    def listing(key, name):
+        return make_event(
+            2, id=key, name=name, event_type="competition", tags=["saikr"],
+            source_name="赛氪公开前端 API", official_url=f"https://new.saikr.com/vse/{key}",
+            last_seen_at=iso(NOW - timedelta(days=1)),
+        )
+
+    ad = listing("ad", "【赛氪×千问】赛氪请客！去千问薅免费资料包")
+    fresh = listing("live", "【开考倒计时】全国大学生智能车竞赛")
+    old_ad = listing("earlier-id", "人工智能开放日")
+    old_ad.official_url = ad.official_url + "?utm_source=mirror"
+    old = listing("old", "【本周末开考】数学建模竞赛【本科组】")
+    quiz = listing("quiz", "办公技能竞答赛道")
+    quiz.description = "线上答题，需缴纳50元，一等奖 90-100 分，颁发电子证书。"
+    history = [old, old_ad, quiz, listing("old-ad", "AI培训课程"), listing("tea", "茶艺大赛")]
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    (data_dir / "competitions.json").write_text(json.dumps({"items": [e.to_dict() for e in history]}))
+    (tmp_path / "README.md").write_text("<!-- DATA_SNAPSHOT_START -->\n<!-- DATA_SNAPSHOT_END -->")
+    monkeypatch.setattr(pipeline, "now_china", lambda: NOW)
+    monkeypatch.setitem(pipeline.SOURCE_ADAPTERS, "saikr", lambda *_: SourceResult("saikr", True, [ad, fresh]))
+    result = pipeline.run_pipeline(tmp_path, ["saikr"])
+    write_outputs(tmp_path, result)
+    rows = {row["id"]: row for row in result["data"]["items"]}
+    assert set(rows) == {"live", "old", "quiz"}
+    assert "paid_certificate_quiz" in rows["quiz"]["tags"]
+    assert rows["live"]["name"] == "全国大学生智能车竞赛"
+    assert rows["old"]["name"] == "数学建模竞赛【本科组】"
+    assert rows["old"]["last_seen_at"] == old.last_seen_at
+    assert result["data"]["stats"]["active"] == 3
+    assert {r["id"] for r in result["quality"]["excluded_saikr"]} == {"ad", "old-ad", "tea"}
+    assert result["source_status"]["sources"][0]["records"] == 2
+    for path in (tmp_path / "README.md", data_dir / "competitions.ics", data_dir / "competitions.json"):
+        text = path.read_text()
+        assert "全国大学生智能车竞赛" in text
+        assert all(s not in text for s in ("资料包", "茶艺", "培训课程", "开考", "人工智能开放日"))
+    assert "UID:old-competition_start@contest-ddl" in (data_dir / "competitions.ics").read_text()
+    assert "办公技能竞答赛道" not in (data_dir / "competitions.ics").read_text()
+    assert "办公技能竞答赛道" not in (tmp_path / "README.md").read_text()
 
 
 def test_catalog_star_uses_only_the_named_repository_entries():

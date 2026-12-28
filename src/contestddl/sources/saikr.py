@@ -36,20 +36,72 @@ CATEGORY_IDS = {
 PROMOTION_KEYWORDS = (
     "培训课程", "课程辅导", "辅导班", "保研规划", "保研咨询", "保送研究生", "留学",
     "雅思", "托福", "考研", "考公", "考编", "教师资格证", "会员", "团购",
-    "扫码添加", "免费领取", "校园大使", "志愿者招募",
+    "扫码添加", "校园大使", "志愿者招募", "宣传大使招募",
+    "资料包", "资料大礼包", "福利包", "领资料", "薅羊毛", "限时领", "免费领",
+    "优惠券", "领红包", "付费课程", "免费课程", "公开课", "体验课", "训练营招生",
+    "扫码咨询", "添加微信", "加群领取", "报名返现", "拼团", "优惠码", "广告推广",
+    "课程报名", "课程招生", "名师辅导", "一对一辅导", "考证培训", "限时优惠",
+)
+NON_CONTEST = re.compile(
+    r"四六级|英语[四六]级考试|职业技能证书|等级(?:考试|测评)|测评考试|考证报名|"
+    r"(?:结果公布|获奖名单|评审安排|成绩查询|证书申领|证书领取).{0,16}(?:公示|公告|通知|入口|$)"
+)
+OFF_TOPIC = re.compile(r"茶艺|书法|朗诵|营销策划|英语演讲|英语翻译|征文|诗词|才艺展示")
+PAID_QUIZ_TAG = "paid_certificate_quiz"
+ENTRY_FEE = re.compile(
+    r"(?:缴纳|收取|筹集|报名费|参赛费|技术服务费|成本费|组织经费)[^。；，]{0,10}?"
+    r"[1-9]\d{0,3}(?:\.\d+)?(?:元|[；，]费用用于)"
+)
+SCORE_BAND = re.compile(r"(?:[89]\d[-—–~至～]100|100[-—–~至～][89]\d)分")
+PRACTICAL_TASK = re.compile(
+    r"ACM赛制|编程题|操作题|实操题|提交代码|提交作品|作品提交要求|提交论文|现场答辩|"
+    r"按.{0,6}排名|排名前|获奖比例|择优评审", re.I,
 )
 ENGINEERING_PATTERN = re.compile(
     r"数学建模|建模|mathorcup|程序设计|编程|算法|机器人|智能车|机械|力学|结构设计|"
     r"三维|3d|电子|通信|集成电路|芯片|嵌入式|eda|ict|自动化|控制|人工智能|"
-    r"\bai\b|aigc|大模型|具身|数智|大数据|数据分析|数据库|信息技术|信息系统|"
+    r"(?<![a-z])ai(?![a-z])|aigc|大模型|具身|数智|大数据|数据分析|数据库|信息技术|信息系统|"
+    r"脑机接口|脑控|无人机|无人车|无人集群|量子计算|数据结构|开发者|机器博弈|"
     r"网络安全|网络技术|软件|计算机|物联网|工业互联网|航空航天|车辆|汽车|制造",
     re.I,
 )
 
 
 def _is_promotion(title: str) -> bool:
-    normalized = clean_text(title).lower()
-    return any(word.lower() in normalized for word in PROMOTION_KEYWORDS)
+    normalized = re.sub(r"[\s\u200b\ufeff]+", "", title)
+    return title.startswith(("广告 ", "广告：", "推广活动")) or any(word in normalized for word in PROMOTION_KEYWORDS)
+
+
+def is_paid_quiz(description: str) -> bool:
+    """Flag a fee-based certificate quiz only when all signals are present."""
+    text = re.sub(r"\s+", "", description or "")
+    return bool(
+        "证书" in text and "一等奖" in text and SCORE_BAND.search(text)
+        and re.search(r"答题|作答|客观题|单选题|选择题|机考|在线考试|线上考试", text)
+        and ENTRY_FEE.search(text) and not PRACTICAL_TASK.search(text)
+    )
+
+
+def exclusion_reason(title: str, description: str = "") -> str | None:
+    """Screen Saikr listings independently of their often noisy category tags."""
+    title = clean_event_title(title)
+    if not title or _is_promotion(title):
+        return "promotion"
+    if NON_CONTEST.search(title):
+        return "non_contest"
+    if OFF_TOPIC.search(title) and not ENGINEERING_PATTERN.search(title):
+        return "off_topic"
+
+    # A contest can mention a free course or a sign-up QR code. Require a
+    # giveaway plus its redemption instructions, without a competition task.
+    text = re.sub(r"[\s\u200b\ufeff]+", "", description or "")
+    if (
+        re.search(r"资料(?:大?礼包|包)|福利大放送|课程大礼包", text)
+        and re.search(r"发送口令|领取口令|扫码领取|加群领取|添加微信|点击领取", text)
+        and not re.search(r"赛题|评审标准|奖项设置|提交作品|提交论文|编程题", text)
+    ):
+        return "promotion"
+    return None
 
 
 def _is_ctf(title: str) -> bool:
@@ -192,7 +244,7 @@ def _selected(row: dict, current: datetime) -> bool:
     title = clean_event_title(str(row.get("contest_name") or ""))
     searchable = f"{title} {row.get('organiser') or ''} {row.get('contest_class_second') or ''}"
     return bool(
-        title and not _is_promotion(title) and not _is_ctf(title)
+        not exclusion_reason(title) and not _is_ctf(title)
         and ENGINEERING_PATTERN.search(searchable) and _is_in_window(row, current)
     )
 

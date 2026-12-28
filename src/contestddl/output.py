@@ -5,6 +5,7 @@ import re
 from datetime import UTC, timedelta
 from pathlib import Path
 
+from contestddl.sources.saikr import PAID_QUIZ_TAG
 from contestddl.utils import parse_datetime
 
 
@@ -75,6 +76,7 @@ def build_ics(items: list[dict]) -> str:
         "submission_deadline": "提交截止",
         "competition_start": "比赛开始", "competition_end": "比赛结束",
     }
+    items = [item for item in items if PAID_QUIZ_TAG not in item.get("tags", [])]
     observed_times = [parse_datetime(item.get("last_seen_at")) for item in items]
     current = max((value for value in observed_times if value), default=None)
     for item in items:
@@ -126,7 +128,8 @@ def update_readme_snapshot(path: Path, payload: dict) -> None:
     generated_at = parse_datetime(payload["generated_at"])
     upcoming = [
         item for item in payload["items"]
-        if not item.get("archived") and parse_datetime(item.get("primary_deadline"))
+        if not item.get("archived") and PAID_QUIZ_TAG not in item.get("tags", [])
+        and parse_datetime(item.get("primary_deadline"))
         and parse_datetime(item["primary_deadline"]) >= generated_at
     ][:12]
     rows = [

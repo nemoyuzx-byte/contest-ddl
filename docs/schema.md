@@ -17,6 +17,7 @@
 | `id` | string | 由规范标题、类型、年份和来源身份生成的稳定 ID |
 | `event_type` | enum | `competition`、`conference`、`journal_special_issue`、`hackathon`、`summer_camp`、`pre_admission` |
 | `categories` | string[] | 学科或活动方向，可多选 |
+| `tags` | string[] | 来源及筛选标签，含 `paid_certificate_quiz` 的记录在网页默认列表、日历和 README 近期列表中隐藏，JSON 统计仍包含这些记录 |
 | `university_tiers` | string[] | 推免院校标签，按 `985`、`211`、`双一流` 顺序，可同时包含多个 |
 | `official_url` | URL | 首选官方活动页；聚合站记录会带核验提示 |
 | `registration_start` | ISO 8601/null | 报名开始 |

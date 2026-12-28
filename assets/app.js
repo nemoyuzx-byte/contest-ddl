@@ -161,6 +161,10 @@ function renderDetails(node, item) {
   details.hidden = !hasDetails;
 }
 
+function isPaidQuiz(item) {
+  return item.tags?.includes("paid_certificate_quiz");
+}
+
 function filterData(reset = true) {
   if (reset) state.visible = 30;
   const query = $("#searchInput").value.trim().toLowerCase();
@@ -169,7 +173,9 @@ function filterData(reset = true) {
   const source = $("#sourceFilter").value;
   const windowDays = $("#windowFilter").value;
   const showExpired = $("#expiredToggle").checked;
+  const showQuizzes = $("#quizToggle")?.checked;
   state.filtered = state.data.filter((item) => {
+    if (!showQuizzes && isPaidQuiz(item)) return false;
     const haystack = [item.name, item.organizer, item.level, item.location, item.description, item.eligibility, item.notes, ...(item.categories || []), ...(item.tags || []), ...(item.university_tiers || []), ...sourceNames(item)].join(" ").toLowerCase();
     const days = daysUntil(item.primary_deadline);
     return (!query || haystack.includes(query))
@@ -210,7 +216,8 @@ function renderList() {
       tag.title = `会议评级：${rank}`;
       categories.append(tag);
     }
-    (item.categories || []).slice(0, 3).forEach((category) => {
+    const labels = isPaidQuiz(item) ? ["收费答题", ...(item.categories || [])] : (item.categories || []);
+    labels.slice(0, 3).forEach((category) => {
       const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = category; categories.append(tag);
     });
     (item.university_tiers || []).forEach((tier) => {
@@ -235,10 +242,19 @@ function renderList() {
   $("#loadMore").hidden = state.visible >= state.filtered.length;
 }
 
+function renderDeadlineCounts() {
+  const showQuizzes = $("#quizToggle")?.checked;
+  const active = state.data.filter((item) => {
+    const days = daysUntil(item.primary_deadline);
+    return (showQuizzes || !isPaidQuiz(item)) && !item.archived && days !== null && days >= 0;
+  });
+  $("#activeMetric").textContent = active.length;
+  $("#weekMetric").textContent = active.filter((item) => daysUntil(item.primary_deadline) <= 7).length;
+}
+
 function renderMetrics(payload, sourceStatusPayload) {
   $("#totalMetric").textContent = payload.stats.total;
-  $("#activeMetric").textContent = payload.stats.active;
-  $("#weekMetric").textContent = payload.items.filter((item) => { const d = daysUntil(item.primary_deadline); return d !== null && d >= 0 && d <= 7; }).length;
+  renderDeadlineCounts();
   const sources = sourceStatusPayload?.sources || [];
   $("#sourceMetric").textContent = sources.filter((source) => source.ok).length || "—";
   $("#healthText").textContent = payload.source_health === "healthy" ? "所有数据源运行正常" : "部分数据源降级 · 历史记录已保留";
@@ -263,6 +279,7 @@ async function init() {
 ["#searchInput", "#typeFilter", "#categoryFilter", "#sourceFilter", "#windowFilter", "#expiredToggle"].forEach((selector) => {
   $(selector).addEventListener(selector === "#searchInput" ? "input" : "change", () => filterData());
 });
+$("#quizToggle")?.addEventListener("change", () => { renderDeadlineCounts(); filterData(); });
 $("#loadMore").addEventListener("click", () => { state.visible += 30; renderList(); });
 document.addEventListener("keydown", (event) => {
   if (event.key === "/" && document.activeElement !== $("#searchInput")) { event.preventDefault(); $("#searchInput").focus(); }

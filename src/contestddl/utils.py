@@ -22,8 +22,9 @@ MARKETING_TITLE_KEYWORDS = (
     "今日", "明日", "最后", "倒计时", "截止", "即将", "报名", "考试", "开学",
     "证书", "领证", "领取", "热门", "福利", "免费", "奖金", "奖品", "收藏",
     "加分", "获奖", "题目", "题库", "仅剩", "速来", "速报",
+    "开考", "考场", "跨年", "特辑", "新春赛", "限时", "重磅", "推荐", "必看", "必冲",
 )
-LEADING_BRACKET = re.compile(r"^\s*[【\[](?P<label>[^】\]]{1,50})[】\]]\s*")
+LEADING_BRACKET = re.compile(r"^(?:【([^【】]*)】|\[([^\[\]]*)\])")
 SAIKR_NONCOMPETITION_STAGE = re.compile(
     r"成果转化|成果推广|颁奖|授奖|奖项公示|名单公示|结果公示|结果公布|启动宣传|宣传推广|赛后"
 )
@@ -92,13 +93,15 @@ def normalize_title(title: str) -> str:
 
 
 def clean_event_title(title: str) -> str:
-    """Remove leading promotional badges while preserving official bracketed names."""
+    """Drop promotional badges and keep formal names without the leading brackets."""
     text = clean_text(title)
+    names = []
     while match := LEADING_BRACKET.match(text):
-        if not any(keyword in match.group("label") for keyword in MARKETING_TITLE_KEYWORDS):
-            break
-        text = text[match.end():].lstrip(" -—_:：")
-    return clean_text(text)
+        label = (match[1] or match[2] or "").strip()
+        if label and not any(keyword in label for keyword in MARKETING_TITLE_KEYWORDS):
+            names.append(label)
+        text = text[match.end():].lstrip(" -—_:：|｜·")
+    return " ".join(filter(None, [*names, text]))
 
 
 def stable_id(name: str, event_type: str, start: str | None = None, source_hint: str = "") -> str:
