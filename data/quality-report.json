@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T08:33:41+08:00",
-  "accepted_fresh_records": 445,
+  "generated_at": "2027-01-01T08:38:29+08:00",
+  "accepted_fresh_records": 185,
   "conflicts": [],
   "validation_errors": [],
   "overrides_applied": [],
@@ -16,11 +16,6 @@
       "reason": "non_contest"
     },
     {
-      "id": "competition-a25174c05c",
-      "url": "https://new.saikr.com/vse/qianwen26",
-      "reason": "promotion"
-    },
-    {
       "id": "competition-81c51791e1",
       "url": "https://new.saikr.com/vse/Tea666Art",
       "reason": "off_topic"
@@ -29,6 +24,11 @@
       "id": "ai2026-a5d643c3bc",
       "url": "https://new.saikr.com/vse/2026yxchTJ",
       "reason": "off_topic"
+    },
+    {
+      "id": "competition-a25174c05c",
+      "url": "https://new.saikr.com/vse/qianwen26",
+      "reason": "promotion"
     }
   ],
   "rules": {
