@@ -21,12 +21,12 @@
 ## 当前数据快照
 
 <!-- DATA_SNAPSHOT_START -->
-> 数据生成于 `2027-01-01T08:38:29+08:00`，共 726 条；数据源状态：`degraded`。
+> 数据生成于 `2027-01-02T08:33:50+08:00`，共 727 条；数据源状态：`degraded`。
 
 | 事件 | 类型 | 最近 DDL / 时间 | 状态 | 来源 |
 | --- | --- | --- | --- | --- |
-| [2027年中国矿业大学“元旦杯”数学建模竞赛](https://new.saikr.com/vse/63938) | competition | 2027-01-01T09:00:00+08:00 | registration_open | 赛氪公开前端 API |
 | [VLDB 2027](https://www.vldb.org/2027/) | conference | 2027-01-02T09:00:00+08:00 | submission_open | CCFDDL Open Deadlines |
+| [2027年中国矿业大学“元旦杯”数学建模竞赛](https://new.saikr.com/vse/63938) | competition | 2027-01-04T09:00:00+08:00 | ongoing | 赛氪公开前端 API |
 | [ACL 2027](https://2027.aclweb.org/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [IJCAI 2027](https://2027.ijcai.org/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |
 | [SIGMETRICS 2027](https://www.sigmetrics.org/sigmetrics2027/) | conference | 2027-01-05T19:59:59+08:00 | submission_open | CCFDDL Open Deadlines |

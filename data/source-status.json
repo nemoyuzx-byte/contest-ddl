@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T08:38:29+08:00",
+  "generated_at": "2027-01-02T08:33:50+08:00",
   "sources": [
     {
       "name": "manual",
@@ -7,18 +7,18 @@
       "records": 0,
       "url": "data/manual.yml",
       "error": "",
-      "fetched_at": "2027-01-01T08:38:29+08:00",
+      "fetched_at": "2027-01-02T08:33:50+08:00",
       "duration_ms": 0,
       "details": {}
     },
     {
       "name": "saikr",
       "ok": true,
-      "records": 68,
+      "records": 67,
       "url": "https://where-to-study.cn/data/saikr-snapshot.json",
       "error": "",
-      "fetched_at": "2027-01-01T07:41:05+08:00",
-      "duration_ms": 2474,
+      "fetched_at": "2027-01-02T07:41:43+08:00",
+      "duration_ms": 2480,
       "details": {
         "api": {
           "lists": "https://apiv4buffer.saikr.com/api/pc/contest/lists",
@@ -35,8 +35,8 @@
           "人工智能": 86
         },
         "unique_list_records": 429,
-        "engineering_current_selected": 68,
-        "detail_success": 64,
+        "engineering_current_selected": 67,
+        "detail_success": 63,
         "detail_failures": [
           {
             "contest": "大连市青少年人工智能科技创新活动",
@@ -59,9 +59,9 @@
         "transport": {
           "method": "ubuntu_snapshot",
           "url": "https://where-to-study.cn/data/saikr-snapshot.json",
-          "fetched_at": "2027-01-01T07:41:05+08:00",
-          "last_success_at": "2027-01-01T07:41:05+08:00",
-          "sha256": "67102182ae5a1eea84cdf0aebc84d25cab045b6940ca0ce784261efbbe95d528",
+          "fetched_at": "2027-01-02T07:41:43+08:00",
+          "last_success_at": "2027-01-02T07:41:43+08:00",
+          "sha256": "780414a3b197ffaaebad69b5da2b7ad92e7234fb0ba9a7d1a9e822dd99954e9e",
           "max_age_hours": 36
         }
       }
@@ -72,8 +72,8 @@
       "records": 1,
       "url": "https://raw.githubusercontent.com/xcg1125/college-competition-ddl/main/competitions.json",
       "error": "",
-      "fetched_at": "2027-01-01T08:38:58+08:00",
-      "duration_ms": 26430,
+      "fetched_at": "2027-01-02T08:34:33+08:00",
+      "duration_ms": 41285,
       "details": {
         "catalog_records": 84,
         "engineering_sites_selected": 33,
@@ -172,8 +172,8 @@
       "records": 0,
       "url": "https://mlh.io/seasons/2027/events",
       "error": "HTTPError: 404 Client Error: Not Found for url: https://www.mlh.com/seasons/2028/events",
-      "fetched_at": "2027-01-01T08:38:58+08:00",
-      "duration_ms": 339,
+      "fetched_at": "2027-01-02T08:34:34+08:00",
+      "duration_ms": 570,
       "details": {}
     },
     {
@@ -182,23 +182,23 @@
       "records": 1,
       "url": "https://raw.githubusercontent.com/CS-BAOYAN/BoardCaster/main/data.json",
       "error": "",
-      "fetched_at": "2027-01-01T08:38:58+08:00",
-      "duration_ms": 134,
+      "fetched_at": "2027-01-02T08:34:34+08:00",
+      "duration_ms": 203,
       "details": {}
     },
     {
       "name": "ccfddl",
       "ok": true,
-      "records": 120,
+      "records": 121,
       "url": "https://ccfddl.com/conference/allconf.yml",
       "error": "",
-      "fetched_at": "2027-01-01T08:39:00+08:00",
-      "duration_ms": 1477,
+      "fetched_at": "2027-01-02T08:34:36+08:00",
+      "duration_ms": 2143,
       "details": {
         "project": "https://github.com/ccfddl/ccf-deadlines",
         "dataset_series": 391,
-        "dataset_editions": 2423,
-        "recent_or_upcoming_editions": 120,
+        "dataset_editions": 2425,
+        "recent_or_upcoming_editions": 121,
         "invalid_entries": 0,
         "window": {
           "recent_grace_days": 7,
